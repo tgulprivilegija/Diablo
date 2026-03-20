@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoftOS #4 · Стратегия для ASD — 20.03.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#eef2f9;
+  --glass-bg:rgba(255,255,255,0.72);
+  --glass-border:rgba(255,255,255,0.85);
+  --glass-shadow:rgba(100,120,180,0.08);
+  --text-primary:#1a2138;
+  --text-secondary:#4a5578;
+  --text-muted:#8892ab;
+  --accent:#4f7cff;
+  --accent-light:#e8eeff;
+  --accent-dim:rgba(79,124,255,0.1);
+  --warn:#f5944e;
+  --warn-light:#fff3e8;
+  --success:#2dba8e;
+  --success-light:#e5f8f2;
+  --idea:#a87bff;
+  --idea-light:#f2ecff;
+  --mind:#e85d9c;
+  --mind-light:#fde8f2;
+  --radius:16px;
+  --radius-sm:12px;
+  --nlc-pink:#e91e8c;
+  --nlc-blue:#2196f3;
+  --nlc-green:#4caf50;
+  --nlc-orange:#ff9800;
+  --nlc-purple:#7b2d8b;
+}
+body{
+  font-family:'DM Sans',sans-serif;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 20%,rgba(79,124,255,0.12) 0%,transparent 65%),
+    radial-gradient(circle at 85% 80%,rgba(168,123,255,0.10) 0%,transparent 65%);
+  min-height:100vh;
+  color:var(--text-primary);
+}
+.container{
+  max-width:720px;
+  margin:0 auto;
+  padding:16px 12px 48px;
+}
+@media(min-width:640px){.container{max-width:720px;padding:32px 20px 80px;}}
+@media(min-width:1024px){.container{max-width:780px;padding:48px 32px 100px;}}
+
+/* === HEADER === */
+.header{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  box-shadow:0 8px 32px var(--glass-shadow);
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:12px;
+  position:relative;
+  overflow:hidden;
+  animation:fadeSlideIn 0.5s ease both;
+}
+.header::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:4px;
+  background:linear-gradient(90deg,#4f7cff,#a87bff,#e85d9c);
+  border-radius:4px 4px 0 0;
+}
+@media(min-width:640px){.header{padding:28px 28px 24px;}}
+@media(min-width:1024px){.header{padding:32px 36px 28px;}}
+
+/* NLC LOGO — правильный */
+.nlc-logo-bar{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px;background:rgba(224,229,236,0.6);
+  border-radius:20px;margin-bottom:14px;
+}
+.nlc-tile{
+  background:#eef0f3;border-radius:14px;padding:8px 14px;
+  box-shadow:5px 5px 10px rgba(163,177,198,0.6),-4px -4px 8px rgba(255,255,255,0.9);
+  display:flex;align-items:center;justify-content:center;
+}
+.nlc-next,.nlc-level,.nlc-club{
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:13px;letter-spacing:0.5px;
+}
+.nlc-next{color:var(--nlc-pink);}
+.nlc-level{color:var(--nlc-blue);}
+.nlc-club{color:var(--nlc-green);}
+.arrow-tile{
+  background:#eef0f3;border-radius:14px;padding:8px 10px;
+  box-shadow:5px 5px 10px rgba(163,177,198,0.6),-4px -4px 8px rgba(255,255,255,0.9);
+  display:flex;align-items:center;justify-content:center;
+}
+@media(min-width:640px){
+  .nlc-tile{padding:10px 18px;}
+  .nlc-next,.nlc-level,.nlc-club{font-size:15px;}
+  .arrow-tile{padding:10px 12px;}
+}
+
+.header-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;text-transform:uppercase;letter-spacing:2.5px;
+  color:var(--text-muted);margin-bottom:10px;
+}
+.header h1{
+  font-size:20px;font-weight:700;color:var(--text-primary);
+  line-height:1.3;margin-bottom:12px;
+}
+@media(min-width:640px){.header h1{font-size:24px;}}
+@media(min-width:1024px){.header h1{font-size:26px;}}
+
+.header-summary{
+  font-size:14px;line-height:1.65;color:var(--text-secondary);
+  margin-bottom:16px;
+}
+@media(min-width:640px){.header-summary{font-size:15px;}}
+
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.meta-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--accent-dim);border:1px solid rgba(79,124,255,0.15);
+  border-radius:20px;padding:5px 12px;
+  font-size:12px;color:var(--accent);font-weight:500;
+}
+.meta-chip svg{width:13px;height:13px;flex-shrink:0;}
+
+/* PARTICIPANTS */
+.participants-toggle{
+  display:flex;align-items:center;gap:8px;
+  background:none;border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+  color:var(--text-secondary);padding:0;margin-bottom:0;
+  transition:color 0.2s;
+}
+.participants-toggle:hover{color:var(--accent);}
+.participants-toggle svg{width:15px;height:15px;}
+.count{
+  background:var(--accent-dim);color:var(--accent);
+  border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700;
+}
+.participants-body{
+  display:flex;flex-wrap:wrap;gap:8px;
+  max-height:0;overflow:hidden;
+  transition:max-height 0.35s ease,margin-top 0.35s ease;
+}
+.participants-body.open{max-height:300px;margin-top:12px;}
+.participant-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:20px;padding:6px 14px;font-size:13px;font-weight:500;
+}
+.participant-tag .dot{
+  width:8px;height:8px;border-radius:50%;flex-shrink:0;
+}
+.role{color:var(--text-muted);font-weight:400;}
+
+/* === SECTIONS === */
+.section{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  box-shadow:0 4px 20px var(--glass-shadow);
+  border-radius:var(--radius);
+  margin-bottom:8px;
+  overflow:hidden;
+}
+.section:nth-child(1){animation:fadeSlideIn 0.5s 0.08s ease both;}
+.section:nth-child(2){animation:fadeSlideIn 0.5s 0.14s ease both;}
+.section:nth-child(3){animation:fadeSlideIn 0.5s 0.20s ease both;}
+.section:nth-child(4){animation:fadeSlideIn 0.5s 0.26s ease both;}
+.section:nth-child(5){animation:fadeSlideIn 0.5s 0.32s ease both;}
+.section:nth-child(6){animation:fadeSlideIn 0.5s 0.38s ease both;}
+
+.section-toggle{
+  width:100%;display:flex;align-items:center;gap:12px;
+  background:none;border:none;cursor:pointer;
+  padding:14px 16px;text-align:left;
+  font-family:'DM Sans',sans-serif;
+  transition:background 0.2s;
+}
+.section-toggle:hover{background:rgba(79,124,255,0.04);}
+@media(min-width:640px){.section-toggle{padding:16px 20px;gap:14px;}}
+
+.section-icon{
+  width:34px;height:34px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.section-icon svg{width:16px;height:16px;}
+.section-icon.blue{background:var(--accent-dim);color:var(--accent);}
+.section-icon.pink{background:var(--mind-light);color:var(--mind);}
+.section-icon.orange{background:var(--warn-light);color:var(--warn);}
+.section-icon.purple{background:var(--idea-light);color:var(--idea);}
+.section-icon.green{background:var(--success-light);color:var(--success);}
+
+.section-label{flex:1;min-width:0;}
+.section-label .num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--text-muted);
+  display:block;margin-bottom:2px;letter-spacing:1px;
+}
+.section-label .title{
+  font-size:14px;font-weight:600;color:var(--text-primary);
+  display:block;margin-bottom:2px;
+}
+@media(min-width:640px){.section-label .title{font-size:15px;}}
+.section-label .brief{
+  font-size:12px;color:var(--text-muted);
+  display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chevron{
+  width:16px;height:16px;color:var(--text-muted);
+  flex-shrink:0;transition:transform 0.3s ease;
+}
+.section-toggle[aria-expanded="true"] .chevron{transform:rotate(180deg);}
+
+.section-body{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s ease;
+}
+.section-body.open{max-height:9000px;}
+.section-body-inner{
+  padding:0 16px 16px;border-top:1px solid rgba(79,124,255,0.08);
+}
+@media(min-width:640px){.section-body-inner{padding:0 20px 20px;}}
+
+.discussion-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;text-transform:uppercase;letter-spacing:2px;
+  color:var(--text-muted);display:block;
+  padding:14px 0 10px;
+}
+
+/* ITEM */
+.item{margin-bottom:8px;}
+.item-toggle{
+  width:100%;display:flex;align-items:flex-start;gap:10px;
+  background:none;border:none;cursor:pointer;
+  padding:8px 10px;border-radius:10px;text-align:left;
+  font-family:'DM Sans',sans-serif;
+  transition:background 0.2s;
+}
+.item-toggle:hover{background:rgba(79,124,255,0.04);}
+.item-dot{
+  width:8px;height:8px;border-radius:50%;
+  flex-shrink:0;margin-top:6px;
+}
+.item-dot.blue{background:var(--accent);}
+.item-dot.pink{background:var(--mind);}
+.item-dot.orange{background:var(--warn);}
+.item-dot.purple{background:var(--idea);}
+.item-dot.green{background:var(--success);}
+.item-summary{
+  flex:1;font-size:14px;font-weight:500;
+  color:var(--text-primary);line-height:1.5;
+}
+.item-expand-icon{
+  width:14px;height:14px;color:var(--text-muted);
+  flex-shrink:0;margin-top:4px;transition:transform 0.25s;
+}
+.item-toggle[aria-expanded="true"] .item-expand-icon{transform:rotate(180deg);}
+.item-detail{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.35s ease;
+  padding:0 10px 0 28px;
+}
+.item-detail.open{max-height:2000px;}
+.item-detail p{
+  font-size:13px;color:var(--text-secondary);
+  line-height:1.65;margin-top:8px;
+}
+.item-detail p.quote{
+  font-style:italic;color:var(--text-muted);
+  border-left:3px solid var(--accent-dim);
+  padding-left:10px;margin-top:10px;
+}
+.quote-author{font-style:normal;font-weight:600;color:var(--accent);}
+
+/* STAGE BLOCK — диаграмма Ганта */
+.stage-list{margin-top:8px;}
+.stage-item{
+  background:rgba(255,255,255,0.5);
+  border:1px solid rgba(255,255,255,0.8);
+  border-radius:12px;padding:14px 16px;
+  margin-bottom:8px;
+}
+.stage-header{
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.stage-badge{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:500;letter-spacing:0.5px;
+  padding:3px 10px;border-radius:20px;white-space:nowrap;
+}
+.stage-badge.s0{background:var(--success-light);color:var(--success);}
+.stage-badge.s1{background:var(--accent-light);color:var(--accent);}
+.stage-badge.s2{background:var(--warn-light);color:var(--warn);}
+.stage-badge.s3{background:var(--idea-light);color:var(--idea);}
+.stage-title{font-size:14px;font-weight:600;color:var(--text-primary);}
+.stage-meta{font-size:11px;color:var(--text-muted);margin-left:auto;white-space:nowrap;}
+.stage-desc{font-size:13px;color:var(--text-secondary);line-height:1.6;}
+.stage-list-ul{
+  margin-top:8px;padding-left:0;list-style:none;
+}
+.stage-list-ul li{
+  font-size:13px;color:var(--text-secondary);
+  padding:3px 0 3px 16px;position:relative;line-height:1.5;
+}
+.stage-list-ul li::before{
+  content:'—';position:absolute;left:0;color:var(--text-muted);
+}
+.stage-price{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:10px;
+  background:var(--success-light);border:1px solid rgba(45,186,142,0.2);
+  border-radius:8px;padding:5px 12px;
+  font-size:12px;font-weight:600;color:var(--success);
+}
+
+/* TASKS */
+.tasks-block{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  box-shadow:0 4px 20px var(--glass-shadow);
+  border-radius:var(--radius);
+  margin-bottom:8px;
+  padding:20px;
+  animation:fadeSlideIn 0.5s 0.44s ease both;
+}
+@media(min-width:640px){.tasks-block{padding:24px;}}
+.tasks-block-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:700;color:var(--text-primary);
+  margin-bottom:16px;
+}
+.tasks-block-title svg{width:18px;height:18px;color:var(--warn);}
+
+.owner-group{margin-bottom:20px;}
+.owner-group:last-child{margin-bottom:0;}
+.owner-group-title{
+  display:flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:700;
+  margin-bottom:10px;
+}
+.owner-dot{
+  width:10px;height:10px;border-radius:50%;flex-shrink:0;
+}
+
+.task-list-items{
+  list-style:none;padding:0;margin:0;
+}
+.task-list-items li{
+  position:relative;padding-left:20px;
+  font-size:13px;color:var(--text-secondary);
+  line-height:1.6;margin-bottom:10px;
+  display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;
+}
+.task-list-items li::before{
+  content:'—';
+  position:absolute;left:0;
+  color:var(--text-muted);font-weight:600;
+}
+.task-li-text{flex:1;min-width:0;}
+.task-li-deadline{
+  font-size:11px;font-weight:600;
+  white-space:nowrap;margin-top:2px;
+}
+
+/* NOTES */
+.notes-block{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  box-shadow:0 4px 20px var(--glass-shadow);
+  border-radius:var(--radius);
+  margin-bottom:8px;
+  padding:20px;
+  animation:fadeSlideIn 0.5s 0.50s ease both;
+}
+@media(min-width:640px){.notes-block{padding:24px;}}
+.notes-block-title{
+  display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:700;color:var(--text-primary);
+  margin-bottom:16px;
+}
+.notes-block-title svg{width:18px;height:18px;color:var(--idea);}
+.note-group{margin-bottom:14px;}
+.note-group-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;text-transform:uppercase;letter-spacing:2px;
+  color:var(--text-muted);margin-bottom:8px;display:block;
+}
+.note-card{
+  background:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.8);
+  border-radius:10px;padding:12px 14px;margin-bottom:6px;
+}
+.note-card-title{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:4px;}
+.note-card-desc{font-size:12px;color:var(--text-secondary);line-height:1.55;}
+
+/* ANIMATIONS */
+@keyframes fadeSlideIn{
+  from{opacity:0;transform:translateY(14px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.header{animation:fadeSlideIn 0.5s ease both;}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="nlc-logo-bar">
+      <div class="nlc-tile"><span class="nlc-next">NEXT</span></div>
+      <div class="nlc-tile"><span class="nlc-level">LEVEL</span></div>
+      <div class="nlc-tile"><span class="nlc-club">CLUB</span></div>
+      <div class="arrow-tile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <polygon points="3 11 22 2 13 21 11 13 3 11" fill="#FF9800"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="header-label">NLC · SoftOS #4 · Внешняя встреча</div>
+    <h1>Стратегия автоматизации для ASD</h1>
+    <div class="header-summary">
+      Александр представил Андрею пошаговую дорожную карту по автоматизации разработки видеоигры с помощью Claude, MCP и AI-агентов — в формате диаграммы Ганта на 4 этапа. Обсудили варианты сотрудничества и разграничили, что актуально сейчас, а что — после первых результатов.
+    </div>
+
+    <div class="meta-row">
+      <span class="meta-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        20 марта 2026
+      </span>
+      <span class="meta-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        74 минуты
+      </span>
+      <span class="meta-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="23 7 16 12 23 17 23 7"/>
+          <rect x="1" y="5" width="15" height="14" rx="2"/>
+        </svg>
+        Zoom
+      </span>
+    </div>
+
+    <button class="participants-toggle" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+        <path d="M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      Участники <span class="count">2</span>
+    </button>
+    <div class="participants-body">
+      <span class="participant-tag">
+        <span class="dot" style="background:#e91e8c"></span>
+        Александр Погорелый <span class="role">— владелец NLC</span>
+      </span>
+      <span class="participant-tag">
+        <span class="dot" style="background:#2196f3"></span>
+        ASD (Андрей) <span class="role">— разработчик, проект видеоигры</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- SECTION 1 — Проект Андрея -->
+  <div class="section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">01</span>
+        <span class="title">Проект Андрея: видеоигра</span>
+        <span class="brief">Slavic dark fantasy · альфа 4 уровня · цели</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Обсуждение</span>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot blue"></div>
+            <div class="item-summary">Концепция игры: slavic dark fantasy, новый жанр</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Андрей разрабатывает видеоигру в жанре slavic dark fantasy — жанр, которого ещё не существует на рынке. Ближайшие аналоги: Геральт из Ривии («Ведьмак») и Gothic. Claude подтвердил, что сюжет и механики нестандартные и имеют высокий потенциал — особенно для украинской аудитории и международного рынка.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot blue"></div>
+            <div class="item-summary">Цели: альфа на 4 уровня → инвестиции → собственная игровая студия</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Андрей хочет выпустить альфу на 4 уровня, чтобы либо привлечь инвестиции, либо создать хайп вокруг проекта. Параллельно — создать инструмент-дашборд для разработки игр. Долгосрочная мечта — стать независимым game developer и в будущем продавать дашборд другим разработчикам.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot blue"></div>
+            <div class="item-summary">Что Андрей ищет от NLC</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Андрей хочет получить: (1) инструмент для ускорения работы над игрой, (2) команду, которая будет на связи и поможет мыслить шире, (3) партнёрство с перспективой — чтобы Александр и его команда были заинтересованы в успехе проекта. Три предложенных варианта сотрудничества — купить дашборд, совместно разработать дашборд или войти в проект как партнёры.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 — Позиция NLC -->
+  <div class="section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon pink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">02</span>
+        <span class="title">Позиция NLC: что мы умеем</span>
+        <span class="brief">Дашборды, автоматизация, бизнес-процессы</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Обсуждение</span>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot pink"></div>
+            <div class="item-summary">NLC делает дашборды, а не игры</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Александр чётко разграничил: NLC не создаёт видеоигры — она строит инструменты, дашборды и системы автоматизации на базе AI. Аналогия: как компания Epic Games перешла от разработки Unreal Tournament к созданию Unreal Engine — движка для других разработчиков.</p>
+            <p class="quote">«Мы умеем делать дашборды. Ты, как заказчик, озвучиваешь нам всю боль происходящего, и мы её решаем.» <span class="quote-author">— Александр</span></p>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot pink"></div>
+            <div class="item-summary">Три роли, в которых может выступать Александр</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p><strong>1. Разработчики дашборда/инструмента</strong> — технические специалисты делают product по ТЗ.</p>
+            <p><strong>2. Бизнес-логика</strong> — помочь Андрею выстраивать стартап, ценовую модель, стратегию выхода на рынок.</p>
+            <p><strong>3. Бизнес-консалтинг</strong> — исследование best practices, декомпозиция информации, стратегические сессии.</p>
+            <p>Это три разных объёма задач с разными результатами и стоимостью.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot pink"></div>
+            <div class="item-summary">Как работает Research-метод NLC</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>У NLC разработана собственная AI-система из трёх моделей (Gemini, Claude, ChatGPT), которые «спорят» между собой по каждой точке проблемы. Процесс: (1) спор по формулировке проблемы, (2) спор по запросу, (3) параллельный трёхуровневый поиск, (4) сбор всех источников, (5) декомпозиция по кругам Эйлера и семантическому дереву языка.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 — 4 этапа: диаграмма Ганта -->
+  <div class="section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">03</span>
+        <span class="title">4 этапа: дорожная карта (диаграмма Ганта)</span>
+        <span class="brief">Этап 0 → мини-дашборд → полный дашборд</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Стратегия</span>
+
+        <div class="stage-list">
+
+          <div class="stage-item">
+            <div class="stage-header">
+              <span class="stage-badge s0">ЭТАП 0 · Сейчас</span>
+              <span class="stage-title">Автоматизация инструментов</span>
+              <span class="stage-meta">2 недели · 5 дней — первые результаты</span>
+            </div>
+            <div class="stage-desc">Настройка полного рабочего окружения Андрея на базе Claude: проекты, скиллы, агенты, база данных и мини-дашборд. Цель — превратить Андрея из «человека с VS Code» в человека-оркестра, который работает с AI как со своей командой.</div>
+            <ul class="stage-list-ul">
+              <li>Настройка Claude: проекты, скиллы, инструкции, Cowork-режим</li>
+              <li>3 AI-агента: основной советник · разработчик игр · визуал (видео + фото)</li>
+              <li>Подключение MCP-серверов и OpenClaw/Manus для внешних задач</li>
+              <li>База данных: локальная структура папок, поисковик</li>
+              <li>Мини-дашборд: панель для генерации изображений и видео</li>
+              <li>Обучение Андрея пользоваться системой (работа с телефона)</li>
+            </ul>
+            <span class="stage-price">💰 3 000 – 7 000 USD</span>
+          </div>
+
+          <div class="stage-item">
+            <div class="stage-header">
+              <span class="stage-badge s1">ЭТАП 1 · +1 месяц</span>
+              <span class="stage-title">MVP-дашборд для создания игры</span>
+              <span class="stage-meta">Параллельно с игрой</span>
+            </div>
+            <div class="stage-desc">После нулевого этапа Андрей работает с системой и пробует создавать контент — мультфильм/концепт-видео длиной 40 минут по своей игре. В этот период NLC бесплатно участвует в чате, впитывает опыт и обсуждает ТЗ для полноценного дашборда. Созвоны раз в 2 недели.</div>
+            <ul class="stage-list-ul">
+              <li>Андрей тестирует систему, делает контент по игре</li>
+              <li>NLC исследует best practices game development</li>
+              <li>Совместное обсуждение ТЗ на полноценный дашборд</li>
+              <li>Оценивается: насколько ускорился Андрей и какие нужны доработки</li>
+            </ul>
+          </div>
+
+          <div class="stage-item">
+            <div class="stage-header">
+              <span class="stage-badge s2">ЭТАП 2 · +1,5–2 месяца</span>
+              <span class="stage-title">Полноценный дашборд разработчика игр</span>
+              <span class="stage-meta">Отдельная оценка</span>
+            </div>
+            <div class="stage-desc">Разработка полноценного дашборда с коннекторами к инструментам генерации визуала (Kling, Suno, Midjourney и другие), умным поиском и workflow для создания игровых сцен. Стоимость обсуждается отдельно, после того как Андрей наработал реальный опыт с нулевым этапом.</div>
+          </div>
+
+          <div class="stage-item">
+            <div class="stage-header">
+              <span class="stage-badge s3">ЭТАП 3 · Будущее</span>
+              <span class="stage-title">Дашборд на внешний рынок (опционально)</span>
+              <span class="stage-meta">Если первые две задачи работают</span>
+            </div>
+            <div class="stage-desc">Если дашборд хорошо работает для создания 5+ игр — можно рассматривать вывод на внешний рынок как отдельный продукт. Это другой бизнес — подписки, маркетинг, конкуренция. Принимать это решение только после нескольких выпущенных игр.</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 — Почему не надо думать о партнёрстве сейчас -->
+  <div class="section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon purple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">04</span>
+        <span class="title">Перспективы партнёрства</span>
+        <span class="brief">Основания для партнёрства</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Аргументы</span>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot purple"></div>
+            <div class="item-summary">Дашборд на рынок — 10–15X сложности относительно дашборда для себя</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Если создавать дашборд только для Андрея — это X. Если выводить его на рынок как продукт — это 10–15X по усилиям. Подписки, маркетинг, поддержка, конкуренция — это полноценный бизнес. Александр сам проходит через это с Avocado Production и называет это «нервной историей».</p>
+            <p class="quote">«Делать видео — получать подписчиков приятно. Делать подобный софт неприятно, потому что рискованно.» <span class="quote-author">— Александр</span></p>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot purple"></div>
+            <div class="item-summary">Главная цель Андрея — выпустить первую игру, а не строить SaaS</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Андрей хочет сделать игру — это его мечта и его фокус. Распылять внимание на построение бизнеса вокруг дашборда на данном этапе значит не делать ни то, ни другое хорошо. Александр рекомендует: сначала закрыть мечту детства — выпустить первую игру. Потом можно разговаривать о следующих шагах.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot purple"></div>
+            <div class="item-summary">Разговор о партнёрстве — только после конкретных результатов</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>После нулевого этапа — если система работает и игра движется — можно прийти и сказать: «Хочу дашборд лучше, вот сколько процентов даю». Или: «Давай делать дашборд на мировой рынок». Вот тогда разговор будет предметным, а у обеих сторон будет чёткое понимание, что они создают и сколько это стоит.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 — Итоги -->
+  <div class="section">
+    <button class="section-toggle" aria-expanded="false">
+      <div class="section-icon green">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="section-label">
+        <span class="num">05</span>
+        <span class="title">Итоги и договорённости</span>
+        <span class="brief">Что решили · следующие шаги</span>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <span class="discussion-label">Решения</span>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot green"></div>
+            <div class="item-summary">Решили сфокусироваться на нулевом этапе</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Решили, что приоритет — нулевой этап (автоматизация). Именно с него начинается любое дальнейшее сотрудничество. Андрей должен изучить протокол встречи с подробным описанием этапов и принять решение. Вечером — продолжение разговора.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <button class="item-toggle" aria-expanded="false">
+            <div class="item-dot green"></div>
+            <div class="item-summary">Стоимость разбивается на части, каждая — с ощутимым результатом</div>
+            <svg class="item-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="item-detail">
+            <p>Александр пообещал разбить платежи так, чтобы каждый этап оплаты завершался конкретным, ощутимым результатом для Андрея. Андрей платит — получает — видит результат — принимает решение о следующем шаге.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TASKS -->
+  <div class="tasks-block">
+    <div class="tasks-block-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="9 11 12 14 22 4"/>
+        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+      </svg>
+      Задачи
+    </div>
+
+    <div class="owner-group">
+      <div class="owner-group-title">
+        <span class="owner-dot" style="background:#e91e8c;box-shadow:0 0 8px #e91e8c"></span>
+        <span style="color:#e91e8c">Александр</span>
+      </div>
+      <ul class="task-list-items">
+        <li>
+          <span class="task-li-text">Прислать Андрею протокол встречи с подробным описанием 4 этапов</span>
+          <span class="task-li-deadline">🔴 Сегодня вечером</span>
+        </li>
+        <li>
+          <span class="task-li-text">Определить цену после определения объёма автоматизации</span>
+          <span class="task-li-deadline">🟡 До следующей встречи</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="owner-group">
+      <div class="owner-group-title">
+        <span class="owner-dot" style="background:#2196f3;box-shadow:0 0 8px #2196f3"></span>
+        <span style="color:#2196f3">ASD (Андрей)</span>
+      </div>
+      <ul class="task-list-items">
+        <li>
+          <span class="task-li-text">Внимательно прочитать протокол, который пришлёт Александр — там подробно описаны все этапы</span>
+          <span class="task-li-deadline">🔴 Сегодня</span>
+        </li>
+        <li>
+          <span class="task-li-text">Принять решение по нулевому этапу: готов ли запускать автоматизацию</span>
+          <span class="task-li-deadline">🟡 После изучения протокола</span>
+        </li>
+        <li>
+          <span class="task-li-text">Перестать работать только в VS Code — начать пользоваться Claude в режиме проектов для разработки игры</span>
+          <span class="task-li-deadline">🟢 Как можно скорее</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Участники
+  var pToggle = document.querySelector('.participants-toggle');
+  if (pToggle) {
+    pToggle.addEventListener('click', function() {
+      var exp = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!exp));
+      this.nextElementSibling.classList.toggle('open', !exp);
+    });
+  }
+  // Секции
+  document.querySelectorAll('.section-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var exp = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!exp));
+      this.nextElementSibling.classList.toggle('open', !exp);
+    });
+  });
+  // Item-детали
+  document.querySelectorAll('.item-toggle').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var exp = this.getAttribute('aria-expanded') === 'true';
+      this.setAttribute('aria-expanded', String(!exp));
+      this.nextElementSibling.classList.toggle('open', !exp);
+    });
+  });
+});
+</script>
+</body>
+</html>
